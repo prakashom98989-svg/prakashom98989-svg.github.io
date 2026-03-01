@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartLearn AI • Exam Ka Superhero</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Playfair+Display:wght@700&amp;display=swap');
+        
+        :root {
+            --primary: 234 179 8;
+        }
+        
+        .tail-container {
+            font-family: 'Inter', system_ui, sans-serif;
+        }
+        
+        .logo-font {
+            font-family: 'Playfair Display', sans-serif;
+        }
+
+        .chat-bubble-user {
+            animation: bubblePop 0.3s ease forwards;
+        }
+        
+        .chat-bubble-ai {
+            animation: bubblePopAI 0.4s ease forwards;
+        }
+        
+        @keyframes bubblePop {
+            0% { opacity: 0; transform: scale(0.8) translateY(20px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        
+        @keyframes bubblePopAI {
+            0% { opacity: 0; transform: translateX(-30px); }
+            100% { opacity: 1; transform: translateX(0); }
+        }
+
+        .message-container {
+            scrollbar-width: thin;
+            scrollbar-color: rgb(234 179 8) #27272a;
+        }
+
+        .anim-cart {
+            transition: transform 2.5s cubic-bezier(0.25, 0.1, 0.25, 1);
+        }
+
+        .force-arrow {
+            animation: forcePulse 1.5s infinite;
+        }
+
+        @keyframes forcePulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+        }
+
+        .syllabus-badge {
+            background: linear-gradient(90deg, #22c55e, #86efac);
+        }
+    </style>
+</head>
+<body class="tail-container bg-zinc-950 text-zinc-200 min-h-screen">
+    <div class="flex h-screen overflow-hidden">
+        <!-- Sidebar -->
+        <div class="w-72 bg-zinc-900 border-r border-zinc-800 flex flex-col">
+            <!-- Logo -->
+            <div class="p-6 border-b border-zinc-800">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 bg-yellow-500 rounded-2xl flex items-center justify-center text-3xl shadow-lg shadow-yellow-500/50">
+                        🧠
+                    </div>
+                    <div>
+                        <span class="logo-font text-3xl font-bold tracking-tight text-yellow-400">SmartLearn</span>
+                        <span class="text-xs text-zinc-500 block -mt-1">AI Exam Buddy</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Subjects -->
+            <div class="p-4">
+                <p class="text-xs uppercase tracking-widest text-zinc-500 mb-3 px-3">Quick Subjects</p>
+                <div class="grid grid-cols-2 gap-2">
+                    <button onclick="quickSubject('Physics')" class="subject-btn bg-zinc-800 hover:bg-yellow-500 hover:text-black transition-all p-3 rounded-2xl text-sm flex flex-col items-center gap-1">
+                        <span class="text-2xl">⚡</span>
+                        <span>Physics</span>
+                    </button>
+                    <button onclick="quickSubject('Biology')" class="subject-btn bg-zinc-800 hover:bg-yellow-500 hover:text-black transition-all p-3 rounded-2xl text-sm flex flex-col items-center gap-1">
+                        <span class="text-2xl">🌿</span>
+                        <span>Biology</span>
+                    </button>
+                    <button onclick="quickSubject('Maths')" class="subject-btn bg-zinc-800 hover:bg-yellow-500 hover:text-black transition-all p-3 rounded-2xl text-sm flex flex-col items-center gap-1">
+                        <span class="text-2xl">📐</span>
+                        <span>Maths</span>
+                    </button>
+                    <button onclick="quickSubject('Chemistry')" class="subject-btn bg-zinc-800 hover:bg-yellow-500 hover:text-black transition-all p-3 rounded-2xl text-sm flex flex-col items-center gap-1">
+                        <span class="text-2xl">🧪</span>
+                        <span>Chemistry</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Menu -->
+            <div class="flex-1 px-4 py-2 overflow-y-auto">
+                <div onclick="switchTab(0)" class="menu-item active flex items-center gap-3 px-4 py-3 rounded-3xl hover:bg-zinc-800 cursor-pointer text-yellow-400">
+                    <i class="fa-solid fa-comments text-xl"></i>
+                    <span class="font-medium">Smart Chat</span>
+                </div>
+                <div onclick="switchTab(1)" class="menu-item flex items-center gap-3 px-4 py-3 rounded-3xl hover:bg-zinc-800 cursor-pointer mt-1">
+                    <i class="fa-solid fa-book text-xl"></i>
+                    <span class="font-medium">Syllabus Checker</span>
+                </div>
+                <div onclick="switchTab(2)" class="menu-item flex items-center gap-3 px-4 py-3 rounded-3xl hover:bg-zinc-800 cursor-pointer mt-1">
+                    <i class="fa-solid fa-chart-bar text-xl"></i>
+                    <span class="font-medium">My Progress</span>
+                </div>
+                <div onclick="switchTab(3)" class="menu-item flex items-center gap-3 px-4 py-3 rounded-3xl hover:bg-zinc-800 cursor-pointer mt-1">
+                    <i class="fa-solid fa-star text-xl"></i>
+                    <span class="font-medium">Revision Vault</span>
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <div class="p-4 border-t border-zinc-800">
+                <div class="flex items-center gap-3 bg-zinc-800 rounded-3xl p-3">
+                    <div class="w-9 h-9 bg-gradient-to-br from-yellow-400 to-amber-600 rounded-2xl flex items-center justify-center text-white font-bold">OP</div>
+                    <div class="flex-1">
+                        <div class="text-sm font-medium">Om Prakash</div>
+                        <div class="text-xs text-emerald-400">Class 11 • Delhi</div>
+                    </div>
+                    <button onclick="clearChat()" class="text-zinc-400 hover:text-white">
+                        <i class="fa-solid fa-arrow-rotate-right"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Chat Area -->
+        <div class="flex-1 flex flex-col">
+            <!-- Top Bar -->
+            <div class="h-16 bg-zinc-900 border-b border-zinc-800 px-8 flex items-center justify-between">
+                <div class="flex items-center gap-4">
+                    <div id="subject-badge" class="hidden items-center gap-2 bg-zinc-800 text-xs px-4 py-2 rounded-3xl">
+                        <span id="detected-subject" class="font-semibold"></span>
+                    </div>
+                    <div class="flex items-center gap-2 text-xs text-zinc-400">
+                        <div class="flex items-center gap-1">
+                            <div class="w-2 h-2 bg-emerald-500 rounded-full animate-pulse"></div>
+                            Online • Grok-4 powered
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="flex items-center gap-6 text-sm">
+                    <button onclick="toggleMode('story')" id="mode-story" 
+                            class="mode-btn px-5 py-2 rounded-3xl flex items-center gap-2 hover:bg-yellow-500/10 transition-all">
+                        <i class="fa-solid fa-book-open"></i>
+                        <span>Story Mode</span>
+                    </button>
+                    <button onclick="toggleMode('animation')" id="mode-animation"
+                            class="mode-btn px-5 py-2 rounded-3xl flex items-center gap-2 hover:bg-yellow-500/10 transition-all">
+                        <i class="fa-solid fa-film"></i>
+                        <span>Animation Mode</span>
+                    </button>
+                    <button onclick="toggleMode('exam')" id="mode-exam"
+                            class="mode-btn px-5 py-2 rounded-3xl flex items-center gap-2 hover:bg-yellow-500/10 transition-all">
+                        <i class="fa-solid fa-file-lines"></i>
+                        <span>Exam Mode</span>
+                    </button>
+                </div>
+
+                <div class="flex items-center gap-4">
+                    <div class="bg-zinc-800 text-yellow-400 text-xs px-4 py-1.5 rounded-3xl flex items-center gap-2">
+                        <i class="fa-solid fa-fire"></i>
+                        <span id="streak">7 day streak 🔥</span>
+                    </div>
+                    <button onclick="showHelp()" 
+                            class="w-9 h-9 flex items-center justify-center rounded-2xl hover:bg-zinc-800">
+                        <i class="fa-solid fa-question-circle text-xl"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Messages -->
+            <div id="chat-container" class="flex-1 overflow-y-auto p-8 message-container bg-[radial-gradient(#27272a_1px,transparent_1px)] bg-[length:30px_30px]">
+                <!-- Welcome Message -->
+                <div class="max-w-3xl mx-auto">
+                    <div class="flex justify-center mb-8">
+                        <div class="text-center">
+                            <div class="inline-flex items-center gap-3 bg-zinc-900 border border-yellow-500/30 rounded-3xl px-8 py-4">
+                                <div class="text-6xl">👋</div>
+                                <div>
+                                    <div class="text-3xl font-semibold text-yellow-300">Namaste, Om Prakash!</div>
+                                    <div class="text-zinc-400">Kya padhna hai aaj? Pucho koi bhi sawal — main samjhaunga jaise dost samjhata hai.</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Suggested questions -->
+                    <div class="grid grid-cols-2 gap-3 max-w-2xl mx-auto">
+                        <div onclick="useSuggestion(this)" class="suggestion bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 rounded-3xl p-5 cursor-pointer transition-all">
+                            <div class="text-yellow-400 text-sm mb-1">Physics</div>
+                            <div class="font-medium">Explain Newton's Second Law with real life example</div>
+                        </div>
+                        <div onclick="useSuggestion(this)" class="suggestion bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 rounded-3xl p-5 cursor-pointer transition-all">
+                            <div class="text-emerald-400 text-sm mb-1">Biology</div>
+                            <div class="font-medium">Photosynthesis ko story style mein samjhao</div>
+                        </div>
+                        <div onclick="useSuggestion(this)" class="suggestion bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 rounded-3xl p-5 cursor-pointer transition-all">
+                            <div class="text-blue-400 text-sm mb-1">Maths</div>
+                            <div class="font-medium">Quadratic equations ka 5-mark answer kaise likhein?</div>
+                        </div>
+                        <div onclick="useSuggestion(this)" class="suggestion bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 rounded-3xl p-5 cursor-pointer transition-all">
+                            <div class="text-purple-400 text-sm mb-1">General</div>
+                            <div class="font-medium">How to stay motivated for boards?</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Input Area -->
+            <div class="p-6 bg-zinc-900 border-t border-zinc-800">
+                <div class="max-w-4xl mx-auto">
+                    <div class="relative">
+                        <input id="user-input" 
+                               type="text" 
+                               placeholder="Type your question here... (e.g. Newton's second law kya hai?)" 
+                               onkeydown="if(event.key === 'Enter') sendMessage()"
+                               class="w-full bg-zinc-800 border border-zinc-700 focus:border-yellow-400 rounded-3xl py-5 pl-8 pr-28 text-lg placeholder-zinc-500 outline-none transition-all">
+                        <button onclick="sendMessage()" 
+                                class="absolute right-3 top-1/2 -translate-y-1/2 bg-yellow-400 hover:bg-yellow-300 text-black font-semibold px-8 py-3 rounded-3xl flex items-center gap-2 transition-all shadow-lg shadow-yellow-500/30">
+                            <span>Send</span>
+                            <i class="fa-solid fa-paper-plane"></i>
+                        </button>
+                    </div>
+                    <div class="text-center text-[10px] text-zinc-500 mt-3 flex items-center justify-center gap-4">
+                        <div>Auto subject detection • Syllabus aware • CBSE 2025-26</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Sidebar (Context) -->
+        <div class="w-80 bg-zinc-900 border-l border-zinc-800 p-6 hidden lg:flex flex-col">
+            <div class="sticky top-6">
+                <div id="context-panel" class="bg-zinc-800 rounded-3xl p-6">
+                    <div class="flex justify-between items-center mb-6">
+                        <div class="uppercase text-xs tracking-widest text-zinc-400">Current Topic</div>
+                        <button onclick="closeContext()" class="text-zinc-400 hover:text-white">
+                            <i class="fa-solid fa-xmark"></i>
+                        </button>
+                    </div>
+                    
+                    <div id="context-content" class="space-y-8 text-sm">
+                        <!-- Dynamic content filled by JS -->
+                    </div>
+                </div>
+
+                <!-- Memory Booster Card -->
+                <div class="mt-8 bg-gradient-to-br from-yellow-900/30 to-amber-900/30 border border-yellow-500/20 rounded-3xl p-6">
+                    <div class="flex items-center gap-3 mb-4">
+                        <i class="fa-solid fa-brain text-yellow-400"></i>
+                        <div class="font-semibold">Memory Booster</div>
+                    </div>
+                    <div id="memory-tip" class="text-xs leading-relaxed text-yellow-200">
+                        Click any answer and use "Quick 5-point revision" for instant recall!
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Animation Modal -->
+    <div id="animation-modal" class="hidden fixed inset-0 bg-black/80 flex items-center justify-center z-50">
+        <div class="bg-zinc-900 rounded-3xl w-full max-w-lg mx-4 overflow-hidden">
+            <div class="flex justify-between items-center border-b border-zinc-700 px-6 py-5">
+                <div class="font-semibold text-lg">Live Animation: Newton's 2nd Law</div>
+                <button onclick="closeModal()" class="text-2xl text-zinc-400 hover:text-white">×</button>
+            </div>
+            
+            <div class="p-8">
+                <div class="bg-zinc-950 h-80 rounded-2xl relative overflow-hidden flex items-center justify-center" id="animation-canvas">
+                    <!-- Animation built by JS -->
+                    <div class="absolute bottom-12 left-1/2 -translate-x-1/2 w-4/5 h-2 bg-zinc-700 rounded-full"></div>
+                    
+                    <!-- Cart -->
+                    <div id="modal-cart" class="absolute bottom-10 left-12 w-24 h-16 bg-blue-600 rounded-xl flex items-center justify-center text-4xl shadow-2xl shadow-blue-500/50 anim-cart">
+                        🛒
+                    </div>
+                    
+                    <!-- Force Arrow -->
+                    <div id="modal-arrow" class="absolute bottom-20 left-36 text-6xl text-red-500 force-arrow hidden">→</div>
+                    
+                    <div class="absolute top-8 left-8 bg-zinc-800 px-5 py-2 rounded-2xl text-xs space-y-1">
+                        <div>Force: <span id="modal-force-val" class="font-mono text-yellow-400">5 N</span></div>
+                        <div>Mass: <span id="modal-mass-val" class="font-mono text-yellow-400">2 kg</span></div>
+                        <div>Accel: <span id="modal-acc-val" class="font-mono text-emerald-400">2.5 m/s²</span></div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="p-6 border-t border-zinc-700 flex gap-4">
+                <input id="modal-force" type="range" min="1" max="20" value="5" 
+                       oninput="updateModalValues()" class="flex-1 accent-yellow-400">
+                <select id="modal-mass" onchange="updateModalValues()" class="bg-zinc-800 rounded-2xl px-4 text-sm">
+                    <option value="1">1 kg</option>
+                    <option value="2" selected>2 kg</option>
+                    <option value="5">5 kg</option>
+                    <option value="10">10 kg</option>
+                </select>
+                <button onclick="runAnimationDemo()" 
+                        class="bg-yellow-400 text-black font-bold px-8 rounded-2xl flex items-center gap-2 hover:scale-105 transition">
+                    <i class="fa-solid fa-play"></i>
+                    <span>APPLY FORCE</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Tailwind script already loaded via CDN
+        function initTailwind() {
+            // Nothing needed - Tailwind CDN works with classes
+        }
+        
+        let messages = [];
+        let currentTopic = null;
+        let currentSubject = null;
+        
+        const demoTopics = {
+            newton: {
+                subject: "Physics • Class 11",
+                syllabusNote: "✅ This topic is part of the current CBSE 2025-26 syllabus (Unit III: Laws of Motion) and very important for exams.",
+                defaultHTML: `
+                    <div class="prose prose-invert max-w-none">
+                        <p class="text-emerald-400 font-medium mb-4">Arre waah Om! Superb question 🔥</p>
+                        <h3 class="text-xl font-semibold mb-3">Newton's Second Law (F = ma)</h3>
+                        <div class="bg-zinc-800 rounded-2xl p-5 mb-6">
+                            <div class="flex gap-8 items-center">
+                                <div>
+                                    <div class="text-5xl font-bold text-yellow-400">F</div>
+                                    <div class="text-xs text-center text-zinc-500">FORCE</div>
+                                </div>
+                                <div class="text-4xl text-zinc-500">=</div>
+                                <div>
+                                    <div class="text-5xl font-bold text-yellow-400">m</div>
+                                    <div class="text-xs text-center text-zinc-500">MASS</div>
+                                </div>
+                                <div class="text-4xl text-zinc-500">×</div>
+                                <div>
+                                    <div class="text-5xl font-bold text-yellow-400">a</div>
+                                    <div class="text-xs text-center text-zinc-500">ACCELERATION</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <p><strong>From basics:</strong> Pehle 1st law samjho — cheez rest mein ya constant speed mein rahegi jab tak net force na lage (
